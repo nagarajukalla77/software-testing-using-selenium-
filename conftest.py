@@ -1,0 +1,14 @@
+import pytest
+import time
+from selenium import webdriver
+
+@pytest.fixture
+def driver():
+    driver = webdriver.Chrome()
+    driver.maximize_window()
+    driver.implicitly_wait(5)
+
+    yield driver
+
+    time.sleep(3)
+    driver.quit()
